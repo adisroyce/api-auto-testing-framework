@@ -1,4 +1,4 @@
-# api_auto 接口自动化测试项目
+# api-auto-testing-framework 接口自动化测试项目
 
 基于 **pytest + requests** 的数据驱动接口自动化框架：从 Excel 读取 22 条接口用例，按业务链路顺序执行，完成 HTTP 请求、JSONPath/数据库断言、JSON/SQL 数据提取与变量传递，并输出 **Allure 测试报告**与**按日期命名的运行日志**。
 
@@ -9,7 +9,7 @@
 ## 一、目录结构
 
 ```text
-api_auto/
+api-auto-testing-framework/
 ├── README.md                 # 本项目说明（本文件）
 ├── run.py                    # 一键执行入口：运行 pytest + 生成 Allure HTML 报告
 ├── conftest.py               # pytest 夹具与钩子：数据复位/销毁、全局变量、日期日志

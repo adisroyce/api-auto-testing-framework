@@ -1,4 +1,4 @@
-# api_auto 项目第三方 Python 库清单
+# api-auto-testing-framework 项目第三方 Python 库清单
 # 运行环境：Python 3.14.7（D:\python\python.exe），2026-12-18 核对
 # 格式为 pip requirements，可在项目根目录执行：pip install -r requirements.txt
 # 注：Allure 命令行（allure generate）为外部工具，不属于 pip 依赖
