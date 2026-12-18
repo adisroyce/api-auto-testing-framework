@@ -1,0 +1,25 @@
+# api_auto 项目第三方 Python 库清单
+# 运行环境：Python 3.14.7（D:\python\python.exe），2026-12-18 核对
+# 格式为 pip requirements，可在项目根目录执行：pip install -r requirements.txt
+# 注：Allure 命令行（allure generate）为外部工具，不属于 pip 依赖
+
+# 测试框架：用例参数化、执行、日志
+pytest==9.1.1
+
+# HTTP 接口请求
+requests==2.34.2
+
+# 读取与解析 Excel 用例文件
+openpyxl==3.1.5
+
+# JSONPath 断言与响应数据提取（import jsonpath）
+jsonpath==0.82.2
+
+# MySQL 连接：数据库断言与 SQL 数据提取
+pymysql==1.2.4
+
+# 模板渲染：{{TOKEN}} 等变量占位符替换
+jinja2==3.1.6
+
+# Allure 测试报告（import allure）
+allure-pytest==2.16.0

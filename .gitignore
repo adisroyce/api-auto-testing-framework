@@ -1,0 +1,24 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 测试与报告产物
+.pytest_cache/
+reports/
+logs/
+*.log
+
+# 上传/临时文件
+data/~$*.xlsx
+files/tmp/
+
+# IDE 与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 虚拟环境
+.venv/
+venv/
