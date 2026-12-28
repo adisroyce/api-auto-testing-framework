@@ -13,3 +13,4 @@ class BaseCase:
         self.sql_expected = eval_value(case['sql_expected'])  # sql预期结果
         self.jsonExData = eval_value(case['jsonExData'])   # json提取
         self.sqlExData = eval_value(case['sqlExData'])     # sql提取
+        self.headerExData = eval_value(case.get('headerExData', ''))    # 请求头cookie提取

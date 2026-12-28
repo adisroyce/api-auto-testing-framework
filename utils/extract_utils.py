@@ -1,10 +1,10 @@
 import json
 import logging
+import re
 
 import jsonpath
 import allure
 
-from utils.excel_utils import eval_value
 from utils.send_request import send_jdbc_conn
 from utils.base_case import BaseCase
 
@@ -50,3 +50,18 @@ class Extract(BaseCase):
                                   attachment_type=allure.attachment_type.TEXT)
 
                 logging.info(f"4.JDBC提取, 根据{self.sqlExData}提取数据, 此时全局变量为: {self.all_data}")
+
+    def header_extract(self, res):
+        """从响应头（含重定向历史）按正则提取，写入全局变量"""
+        if self.headerExData:
+            with allure.step('4.响应头提取'):
+                raw = "; ".join(
+                    r.headers.get("Set-Cookie", "") for r in [*res.history, res]
+                )
+                for key, pattern in self.headerExData.items():
+                    m = re.search(pattern, raw)
+                    if not m:
+                        raise AssertionError(f"响应头未匹配到 {key}, Set-Cookie={raw}")
+                    self.all_data[key] = m.group(1)
+                    allure.attach(body=f"{key}={m.group(1)}", name='响应头提取内容',
+                                  attachment_type=allure.attachment_type.TEXT)

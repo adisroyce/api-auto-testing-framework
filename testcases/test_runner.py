@@ -46,5 +46,7 @@ class TestRunner:
         extract_data = Extract(case, all_data)
         # JSON提取
         extract_data.json_extract(res)
+        # 请求头提取
+        extract_data.header_extract(res)
         # 数据库提取
         extract_data.jdbc_extract()
